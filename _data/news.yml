@@ -1,6 +1,10 @@
 # Dated updates shown on the home page, newest first.
 # Fields: date (YYYY-MM-DD), text (HTML allowed), url (optional)
 
+- date: 2026-12-16
+  text: 'Published in <i>Acta Materialia</i>: "Competing Bond Dynamics Govern the Temperature-Dependent Brittle-to-Ductile Transition in Amorphous Silica under Compression"'
+  url: /publication/pub-027
+
 - date: 2026-12-07
   text: 'Accepted in <i>Acta Materialia</i>: "Competing Bond Dynamics Govern the Temperature-Dependent Brittle-to-Ductile Transition in Amorphous Silica under Compression"'
   url: /publication/pub-027
