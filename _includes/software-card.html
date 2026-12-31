@@ -1,6 +1,13 @@
 {% include base_path %}
 <div class="software-card">
+  {% if post.logo %}
+  <div class="software-card__logo">
+    <img class="logo-light" src="{{ post.logo }}" alt="">
+    <img class="logo-dark" src="{{ post.logo_dark | default: post.logo }}" alt="">
+  </div>
+  {% else %}
   <div class="software-card__icon"><i class="fas fa-{{ post.icon | default: 'code' }}" aria-hidden="true"></i></div>
+  {% endif %}
   <div class="software-card__body">
     <a class="software-card__title" href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
     <p class="software-card__desc">{{ post.excerpt | strip_html | strip }}</p>

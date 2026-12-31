@@ -1,5 +1,7 @@
 ---
 title: "Theoretical Materials Physics"
+excerpt: "Theoretical foundations of solid-state physics with an emphasis on materials properties: heat capacity models, the free electron model, phonons, band theory, and electronic structure."
+semester: "Summer 2024"
 collection: teaching
 type: "Graduate course"
 permalink: /teaching/2024-summer-semester
@@ -12,12 +14,8 @@ location: "Saarbrücken, Germany"
 Course content
 ====
 
-The course was composed of 2h lecture and 2h handson tutorials per week.
+The course was composed of 2h lecture and 2h hands-on tutorials per week.
 
-- 
--
--
--
 
 
 Course Objectives
@@ -27,5 +25,5 @@ This course introduces students to the theoretical foundations of solid-state ph
 
 Tasks performed
 ====
-- I handeled all the lecture and tutorial hours.
+- I handled all the lecture and tutorial hours.
 

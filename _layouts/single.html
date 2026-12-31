@@ -47,7 +47,21 @@ layout: default
         {% elsif page.date %}
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
         {% endif %}
+        {% if page.paperurl or page.slidesurl or page.bibtexurl or page.pdf_local %}
+        <div class="pub-links">
+          {% if page.paperurl %}<a href="{{ page.paperurl }}" class="btn btn--inverse"><i class="fas fa-external-link-alt"></i> Paper</a>{% endif %}
+          {% if page.slidesurl %}<a href="{{ page.slidesurl }}" class="btn btn--inverse"><i class="fas fa-file-powerpoint"></i> Slides</a>{% endif %}
+          {% if page.bibtexurl %}<a href="{{ page.bibtexurl }}" class="btn btn--inverse"><i class="fas fa-quote-right"></i> BibTeX</a>{% endif %}
+          {% if page.pdf_local %}<a href="{{ page.pdf_local }}" class="btn btn--primary"><i class="fas fa-file-pdf"></i> PDF</a>{% endif %}
+        </div>
+        {% endif %}
         </header>
+        {% if page.thumb %}
+        <figure class="pub-figure">
+          <img src="{{ page.thumb }}" alt="{% if page.thumb_caption %}{{ page.thumb_caption | escape }}{% else %}Figure from {{ page.title | strip_html | escape }}{% endif %}">
+          <figcaption>{% if page.thumb_caption %}{{ page.thumb_caption }}{% else %}Figure from the paper{% if page.venue != "Submitted" %}, <i>{{ page.venue }}</i>, {{ page.date | date: "%Y" }}{% endif %}.{% endif %}</figcaption>
+        </figure>
+        {% endif %}
       {% endunless %}
 
       <section class="page__content" itemprop="text">
@@ -57,12 +71,6 @@ layout: default
           <p style="font-size:0.82rem;color:var(--text-muted);">{{ page.citation | replace: "Achraf Atila", "<strong><u>Achraf Atila</u></strong>" }}</p>
         {% endif %}
         {% if page.contribution %}<p class="pub-contribution"><strong>My role:</strong> {{ page.contribution }}</p>{% endif %}
-        <div class="pub-links">
-          {% if page.paperurl %}<a href="{{ page.paperurl }}" class="btn btn--inverse"><i class="fas fa-external-link-alt"></i> Paper</a>{% endif %}
-          {% if page.slidesurl %}<a href="{{ page.slidesurl }}" class="btn btn--inverse"><i class="fas fa-file-powerpoint"></i> Slides</a>{% endif %}
-          {% if page.bibtexurl %}<a href="{{ page.bibtexurl }}" class="btn btn--inverse"><i class="fas fa-quote-right"></i> BibTeX</a>{% endif %}
-          {% if page.pdf_local %}<a href="{{ page.pdf_local }}" class="btn btn--primary"><i class="fas fa-file-pdf"></i> PDF</a>{% endif %}
-        </div>
         {% include pub-bibtex.html bibtex=page.bibtex %}
 
         {% if page.lay_summary_en or page.lay_summary or page.lay_summary_ar or page.lay_summary_fr or page.lay_summary_de %}

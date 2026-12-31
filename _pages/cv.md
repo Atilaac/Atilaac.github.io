@@ -12,12 +12,12 @@ redirect_from:
 Education
 ======
 * Ph.D in Materials Science and Engineering, [Friedrich-Alexander-Universität Erlangen-Nürnberg](https://www.fau.eu), 2023
-* M.Sc. Physics and new technologies, [Haasan II university](https://www.univh2c.ma), 2017
+* M.Sc. Physics and new technologies, [Hassan II university](https://www.univh2c.ma), 2017
 * B.Sc. Physics and applications, [Hassan II university](https://www.univh2c.ma), 2015
 
 Work experience
 ======
-* Jun 2026 - : Staff scientist @ Federal Institute for Materials Research and Testing (BAM)
+* Jun 2026 - present: Staff scientist @ Federal Institute for Materials Research and Testing (BAM)
 
 * Jan 2025 - Jun 2026: Postdoctoral scientist @ Federal Institute for Materials Research and Testing (BAM)
   * Design automated workflows for various atomistic simulations
@@ -48,22 +48,26 @@ Software
 
 Publications
 ======
-  <ul>{% for post in site.publications reversed %}
+  <ul class="cv-list">{% for post in site.publications reversed %}
     {% include archive-single-cv.html %}
   {% endfor %}</ul>
   
 Talks
 ======
-  <ul>{% for post in site.talks reversed %}
+  <ul class="cv-list">{% for post in site.talks reversed %}
     {% include archive-single-talk-cv.html  %}
   {% endfor %}</ul>
   
 Teaching
 ======
-  <ul>{% for post in site.teaching reversed %}
-    {% include archive-single-cv.html %}
+  {% assign courses = site.teaching | sort: "path" | group_by: "title" %}
+  <ul class="cv-list">{% for course in courses %}
+    <li class="cv-item">
+      <span class="cv-item__title">{{ course.name }}</span>
+      <p class="cv-item__meta">{{ course.items.first.type }}, {{ course.items.first.venue }} · {% for post in course.items %}<a href="{{ post.url }}">{{ post.semester }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+    </li>
   {% endfor %}</ul>
   
 Service
 ======
-* I reviewed 90+ paper for different journals (e.i., Nature Physics, Nature Communications, NPJ Computational Materials, Journal of Non-Crystalline Solids, Acta Materialia, Journal of Applied Physics, Journal of Materials Science, Scientific Reports, Applied Physics Letters, Chemistry - An Asian Journal, Journal of the American Ceramic Society, Physical Review E, The Journal of Physical Chemistry, ....)
+* I reviewed 90+ papers for different journals (e.g., Nature Physics, Nature Communications, NPJ Computational Materials, Journal of Non-Crystalline Solids, Acta Materialia, Journal of Applied Physics, Journal of Materials Science, Scientific Reports, Applied Physics Letters, Chemistry - An Asian Journal, Journal of the American Ceramic Society, Physical Review E, The Journal of Physical Chemistry)

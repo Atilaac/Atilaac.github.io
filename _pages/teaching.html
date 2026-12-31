@@ -5,8 +5,15 @@ permalink: /teaching/
 author_profile: true
 ---
 
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
+{% assign courses = site.teaching | sort: "path" | group_by: "title" %}
+{% for course in courses %}
+{% assign info = course.items.first %}
+<article class="archive__item course-card">
+  <h2 class="archive__item-title">{{ course.name }}</h2>
+  <p class="pub-meta">{{ info.type }} · {{ info.venue }}</p>
+  <p class="archive__item-excerpt">{{ info.excerpt | strip_html | strip }}</p>
+  <div class="pub-links">
+    {% for post in course.items %}<a class="btn btn--inverse" href="{{ post.url }}">{{ post.semester }}</a>{% endfor %}
+  </div>
+</article>
 {% endfor %}

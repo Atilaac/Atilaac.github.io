@@ -27,7 +27,7 @@ author:
   pronouns         : # example: "she/her"  
   bio              : "Computational materials scientist studying glasses with atomistic simulations"
   location         : "Berlin, Germany"
-  employer         : "Bundesanstalt für Materialforschung und -prüfung (BAM)"
+  employer         : "Bundesanstalt für Materialforschung und ‑prüfung (BAM)"
   uri              : "https://achrafatila.com"
   paperverdict     : "https://paperverdict.com"
   email            : "dr.achrafatila@gmail.com" 
@@ -107,7 +107,7 @@ yandex_site_verification :
 # Social Sharing
 twitter:
   username               : &twitter
-og_image                 :  # Social media default site image
+og_image                 : "social-card.png" # Social media default site image
 og_description           :  # Social media default site image description
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
@@ -156,6 +156,17 @@ exclude:
   - README
   - tmp
   - vendor
+  - CONTRIBUTING.md
+  - docker-compose.yaml
+  - google_scholar_crawler
+  - markdown_generator
+  - scripts
+  - talkmap
+  - talkmap.ipynb
+  - talkmap.py
+  - talkmap_out.ipynb
+  - _pages/cv-json.md
+  - _pages/talkmap.html
 keep_files:
   - .git
   - .svn
