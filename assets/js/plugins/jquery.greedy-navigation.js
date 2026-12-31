@@ -13,16 +13,26 @@ var $hlinks = $('#site-nav .hidden-links');
 
 var breaks = [];
 
+// Width taken by the menu items. The list itself spans the whole bar, and the
+// margins are left out because the auto margin after the name fills the free space.
+function linksWidth() {
+  var width = 0;
+  $vlinks.children().each(function () {
+    width += $(this).outerWidth();
+  });
+  return width;
+}
+
 function updateNav() {
 
   var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
 
   // The visible list is overflowing the nav
-  if ($vlinks.width() > availableSpace) {
+  if (linksWidth() > availableSpace) {
 
-    while ($vlinks.width() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
+    while (linksWidth() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
       // Record the width of the list
-      breaks.push($vlinks.width());
+      breaks.push(linksWidth());
 
       // Move item to the hidden list
       $vlinks.children("*:not(.persist)").last().prependTo($hlinks);
@@ -61,11 +71,7 @@ function updateNav() {
   // update masthead height and the body/sidebar top padding
   var mastheadHeight = $('.masthead').height();
   $('body').css('padding-top', mastheadHeight + 'px');
-  if ($(".author__urls-wrapper button").is(":visible")) {
-    $(".sidebar").css("padding-top", "");
-  } else {
-    $(".sidebar").css("padding-top", mastheadHeight + "px");
-  }
+  $(".sidebar").css("padding-top", $(".sidebar").css("position") === "fixed" ? mastheadHeight + "px" : "");
 
 }
 

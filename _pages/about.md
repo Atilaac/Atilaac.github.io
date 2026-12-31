@@ -10,7 +10,7 @@ redirect_from:
   <div class="hero__text">
     <p class="hero__eyebrow">Computational materials scientist · BAM, Berlin</p>
     <h1 class="hero__title">I use atomistic simulations to understand how glasses form, deform, and fail.</h1>
-    <p class="hero__lead">I am Dr. Achraf Atila. I work at the Bundesanstalt für Materialforschung und -prüfung (BAM) in Berlin on atomistic simulations of inorganic glasses. My research sits at the intersection of materials science and physics: I am strongly interested in the relationship between composition and physical properties of glasses, from the atomic scale up to macroscopic properties, and in building the simulation workflows that make that science possible.</p>
+    <p class="hero__lead">I am Dr. Achraf Atila. I work at the Bundesanstalt für Materialforschung und ‑prüfung (BAM) in Berlin on atomistic simulations of inorganic glasses. My research sits at the intersection of materials science and physics: I am strongly interested in the relationship between composition and physical properties of glasses, from the atomic scale up to macroscopic properties, and in building the simulation workflows that make that science possible.</p>
     <div class="hero__actions">
       <a class="btn btn--primary" href="/cv/"><i class="fas fa-file-lines" aria-hidden="true"></i> CV</a>
       <a class="btn btn--inverse" href="{{ site.author.googlescholar }}"><i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar</a>
@@ -32,14 +32,18 @@ redirect_from:
 ## News
 
 <ul class="news-list">
-{% for item in site.data.news limit: 6 %}<li class="news-list__item"><time class="news-list__date" datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %Y" }}</time><span class="news-list__text">{% if item.url %}<a href="{{ item.url }}">{{ item.text }}</a>{% else %}{{ item.text }}{% endif %}</span></li>
+{% comment %} Newest entry per link only, so a paper is listed once {% endcomment %}
+{% assign seen = "" %}{% assign shown = 0 %}
+{% for item in site.data.news %}{% capture key %}|{{ item.url | default: item.text }}|{% endcapture %}{% if shown == 6 %}{% break %}{% endif %}{% if seen contains key %}{% continue %}{% endif %}{% assign shown = shown | plus: 1 %}{% assign seen = seen | append: key %}<li class="news-list__item"><time class="news-list__date" datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %Y" }}</time><span class="news-list__text">{% if item.url %}<a href="{{ item.url }}">{{ item.text }}</a>{% else %}{{ item.text }}{% endif %}</span></li>
 {% endfor %}</ul>
 
 ## Selected Publications
 
 {% assign featured_pubs = site.publications | where_exp: "pub", "pub.featured" | sort: "featured" %}
+{% comment %} Images appear only if every selected paper has one, to keep the grid even {% endcomment %}
+{% assign featured_thumbs = featured_pubs | where_exp: "pub", "pub.thumb" %}
 <div class="featured-pubs">
-{% for post in featured_pubs %}<a class="featured-pub" href="{{ post.url }}"><span class="featured-pub__venue">{% if post.venue == "Submitted" %}Under review{% elsif post.status == "accepted" %}Accepted · <i>{{ post.venue }}</i>{% else %}<i>{{ post.venue }}</i>{% endif %} · {{ post.date | date: "%Y" }}</span><span class="featured-pub__title">{{ post.title }}</span></a>
+{% for post in featured_pubs %}<a class="featured-pub" href="{{ post.url }}">{% if featured_thumbs.size == featured_pubs.size %}<img class="featured-pub__thumb" src="{{ post.thumb }}" alt="" loading="lazy">{% endif %}<span class="featured-pub__venue">{% if post.venue == "Submitted" %}Under review{% elsif post.status == "accepted" %}Accepted · <i>{{ post.venue }}</i>{% else %}<i>{{ post.venue }}</i>{% endif %} · {{ post.date | date: "%Y" }}</span><span class="featured-pub__title">{{ post.title }}</span></a>
 {% endfor %}</div>
 
 All papers, preprints and citation metrics are on the [Publications](/publications/) page.
