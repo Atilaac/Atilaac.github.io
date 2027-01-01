@@ -5,7 +5,7 @@
 {% assign pub_year = post.date | default: "1900-01-01" | date: "%Y" %}
 
 <article class="archive__item pub-card" itemscope itemtype="http://schema.org/ScholarlyArticle">
-  <a class="pub-card__thumb" href="{{ base_path }}{{ post.url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.thumb | default: '/images/pubs/placeholder.jpg' }}" alt="" loading="lazy"></a>
+  {% if post.thumb or post.category == "manuscripts" %}<a class="pub-card__thumb" href="{{ base_path }}{{ post.url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.thumb | default: '/images/pubs/placeholder.jpg' }}" alt="" loading="lazy"></a>{% endif %}
   <h2 class="archive__item-title" itemprop="headline">
     {% if include.number %}<span class="pub-number">[{{ include.number }}]</span>{% endif %}
     <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
