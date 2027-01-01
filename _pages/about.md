@@ -40,10 +40,9 @@ redirect_from:
 ## Selected Publications
 
 {% assign featured_pubs = site.publications | where_exp: "pub", "pub.featured" | sort: "featured" %}
-{% comment %} Images appear only if every selected paper has one, to keep the grid even {% endcomment %}
-{% assign featured_thumbs = featured_pubs | where_exp: "pub", "pub.thumb" %}
+{% comment %} Papers without an image show the placeholder, to keep the grid even {% endcomment %}
 <div class="featured-pubs">
-{% for post in featured_pubs %}<a class="featured-pub" href="{{ post.url }}">{% if featured_thumbs.size == featured_pubs.size %}<img class="featured-pub__thumb" src="{{ post.thumb }}" alt="" loading="lazy">{% endif %}<span class="featured-pub__venue">{% if post.venue == "Submitted" %}Under review{% elsif post.status == "accepted" %}Accepted · <i>{{ post.venue }}</i>{% else %}<i>{{ post.venue }}</i>{% endif %} · {{ post.date | date: "%Y" }}</span><span class="featured-pub__title">{{ post.title }}</span></a>
+{% for post in featured_pubs %}<a class="featured-pub" href="{{ post.url }}"><img class="featured-pub__thumb" src="{{ post.thumb | default: '/images/pubs/placeholder.jpg' }}" alt="" loading="lazy"><span class="featured-pub__venue">{% if post.venue == "Submitted" %}Under review{% elsif post.status == "accepted" %}Accepted · <i>{{ post.venue }}</i>{% else %}<i>{{ post.venue }}</i>{% endif %} · {{ post.date | date: "%Y" }}</span><span class="featured-pub__title">{{ post.title }}</span></a>
 {% endfor %}</div>
 
 All papers, preprints and citation metrics are on the [Publications](/publications/) page.
